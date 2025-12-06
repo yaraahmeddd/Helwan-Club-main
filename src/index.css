@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Basic RTL-safe page styling */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-gray-50 text-gray-900;
+  margin: 0;
+  font-family: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1;
+  font-kerning: normal;
+}
+
+/* Ensure proper font weight rendering */
+* {
+  font-weight: inherit;
+}
+
+/* Better Arabic font rendering */
+[dir="rtl"] {
+  font-variant-ligatures: common-ligatures;
+  text-rendering: optimizeLegibility;
+}
+
+.mask-gradient-x {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+:root {
+  --scroller-gap: 3rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --scroller-gap: 6rem;
+  }
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(calc(-50% - var(--scroller-gap) / 2));
+  }
+}
+
+.animate-scroll {
+  animation: scroll 40s linear infinite;
+}
+
+.animate-scroll:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll {
+    animation-play-state: paused;
+  }
+}
